@@ -1,5 +1,5 @@
 #### List of Cogs:
-[**Parrot**](#parrot) `commands allowing you to interact with the bot as a pet`
+[**Parrot**](#parrot) commands allowing you to interact with the bot as a pet
 
 ---
 
