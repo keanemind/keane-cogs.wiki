@@ -1,13 +1,41 @@
 #### List of Cogs:
-[**Parrot**](#parrot) commands allowing you to interact with the bot as a pet
+[**Parrot**](#parrot) - commands allowing you to interact with the bot as a pet  
+[**Heist**](#heist) - a game where you and a crew go out to steal credits from lucrative vaults
 
 ---
 
-#### Parrot
+### Parrot
 ###### Commands allowing you to interact with the bot as a pet
+#### Starvation
 Every so often, Parrot generates a random appetite number. Parrot's appetite is the maximum number of food pellets he can be fed for the day. At the end of each time interval, Parrot checks how much he has been fed by users. If he has not been fed at least 50% of his appetite, he advances to the next phase of starvation. The length of time between checks can be set by "!parrot setstarvetime". 
-- !feed \<# of pellets> `spend credits to feed Parrot some pellets`
-- !parrot \<subcommand>
-  - info `view Parrot's appetite, fullness level, age, stage of starvation, and time until the next starvation check`
-  - setcost \<cost in credits> `set the cost of feeding Parrot one pellet (server admins only)`
-  - setstarvetime \<time in seconds> `set the length of time between starvation checks (server admins only)`
+
+#### Perching
+Every 20 minutes, Parrot perches on a random user (can be nobody) who has fed him during the current fullness interval. The chance of a user being perched on is the percentage of Parrot's appetite that user fed him. When Parrot is perched on someone, that person has access to `!parrot steal` and [Heist boost](#heist-boost). 
+
+#### Commands
+- **`!feed <# of pellets>`**  
+Spend credits to feed Parrot some pellets
+- **`!parrot <subcommand>`**
+  - **`info`**  
+View Parrot's appetite, fullness level, age, stage of starvation, and time until the next starvation check.
+  - **`setcost <cost in credits>`**  
+Set the cost of feeding Parrot one pellet (server admins only).
+  - **`setstarvetime <time in seconds>`**  
+Set the length of time between starvation checks (server admins only).
+  - **`steal <target>`**  
+Have Parrot steal a random number of credits (capped at 1000) from a target user. A lower number is more likely than a higher number. Parrot will not steal from someone who has fed him during the current fullness interval. 
+
+---
+
+### Heist
+###### A game where you and a crew go out to steal credits from lucrative vaults
+#### Credit and documentation
+This cog was not made by me (Keane). The cog was taken from [https://github.com/Redjumpman/Jumper-Cogs](https://github.com/Redjumpman/Jumper-Cogs). View the documentation there.
+
+#### Modifications
+- The success rate specified during target creation is the actual chance of success for every crew member during the heist.
+- The way outcomes are assigned was modified so that the same outcome could happen to multiple crew members.
+- Heist was integrated with Parrot for Heist boost.
+
+#### Heist boost
+The person Parrot is perched on has the option of boosting their Heist run when they use `!heist play`. Boosting Heist will double the number of credits in the vault and will temporarily set the chance of success to 100%. 
