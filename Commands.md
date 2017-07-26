@@ -10,7 +10,7 @@
 Every so often, Parrot generates a random appetite number. Parrot's appetite is the maximum number of food pellets he can be fed for the day. At the end of each time interval, Parrot checks how much he has been fed by users. If he has not been fed at least 50% of his appetite, he advances to the next phase of starvation. The length of time between checks can be set by "!parrot setstarvetime". 
 
 #### Perching
-Every 20 minutes, Parrot perches on a random user (can be nobody) who has fed him during the current fullness interval. The chance of a user being perched on is the percentage of Parrot's appetite that user fed him. When Parrot is perched on someone, that person has access to `!parrot steal` and [Heist boost](#heist-boost). 
+Every 20 minutes, Parrot perches on a random user (can be nobody) who has fed him during the current appetite interval. The chance of a user being perched on is the percentage of Parrot's appetite that user fed him. When Parrot is perched on someone, that person has access to `!parrot steal` and [Heist boost](#heist-boost). 
 
 #### Commands
 - **`!feed <# of pellets>`**  
@@ -18,12 +18,14 @@ Spend credits to feed Parrot some pellets
 - **`!parrot <subcommand>`**
   - **`info`**  
 View Parrot's appetite, fullness level, age, stage of starvation, and time until the next starvation check.
-  - **`setcost <cost in credits>`**  
-Set the cost of feeding Parrot one pellet (server admins only).
-  - **`setstarvetime <time in seconds>`**  
-Set the length of time between starvation checks (server admins only).
-  - **`steal <target>`**  
-Have Parrot steal a random number of credits (capped at 1000) from a target user. A lower number is more likely than a higher number. Parrot will not steal from someone who has fed him during the current fullness interval. 
+  - **`setcost <cost in credits>`** *server admins only*  
+Set the cost of feeding Parrot one pellet.
+  - **`setstarvetime <time in seconds>`** *server admins only*  
+Set the length of time between starvation checks.
+  - **`steal <target>`** *perched user only*  
+Have Parrot steal a random number of credits (capped at 1000) from a target user. A lower number is more likely than a higher number. Parrot will not steal from someone who has fed him during the current appetite interval. Each perched user can only use this once in a given appetite interval.
+  - **`airhorn <channel>`** *perched user only*  
+Make Parrot play an air horn sound into a voice channel. The user does not have to be in the voice channel. Parrot must not be currently playing a song. Each perched user can only use this 3 times in a given appetite interval.
 
 ---
 
@@ -38,4 +40,4 @@ This cog was not made by me (Keane). The cog was taken from [https://github.com/
 - Heist was integrated with Parrot for Heist boost.
 
 #### Heist boost
-The person Parrot is perched on has the option of boosting their Heist run when they use `!heist play`. Boosting Heist will double the number of credits in the vault and will temporarily set the chance of success to 100%. 
+The person Parrot is perched on has the option of boosting their Heist run when they use `!heist play`. Boosting Heist will double the number of credits in the vault and will temporarily set the chance of success to 100%. Each perched user can only use heist boost once in a given appetite interval.
