@@ -41,6 +41,7 @@ This cog was not made by me (Keane). The cog was taken from [https://github.com/
 - The success rate specified during target creation is the actual chance of success for every crew member during the heist.
 - The way outcomes are assigned was modified so that the same outcome could happen to multiple crew members.
 - Heist was integrated with Parrot for Heist boost.
+- The target selection logic was changed to choose the best target. 
 
 #### Heist boost
 The person Parrot is perched on has the option of boosting their Heist run when they use `!heist play`. Boosting Heist will double the number of credits in the vault and will temporarily set the chance of success to 100%. Each perched user can only use heist boost once in a given appetite interval.
