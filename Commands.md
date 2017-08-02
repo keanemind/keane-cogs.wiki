@@ -18,15 +18,18 @@ Spend credits to feed Parrot some pellets
 - **`!parrot <subcommand>`**
   - **`info`**  
 View Parrot's appetite, fullness level, age, stage of starvation, and time until the next starvation check.
-  - **`setcost <cost in credits>`** *server admins only*  
-Set the cost of feeding Parrot one pellet.
-  - **`setstarvetime <time in seconds>`** *server admins only*  
-Set the length of time between starvation checks.
+  - **`feeders`**  
+View a list of users who have fed Parrot, how many pellets they fed, and their chance of being perched on.
   - **`steal <target>`** *perched user only*  
 Have Parrot steal a random number of credits (capped at 1000) from a target user. A lower number is more likely than a higher number. Parrot will not steal from someone who has fed him during the current appetite interval. Each perched user can only use this once in a given appetite interval.
   - **`airhorn <channel>`** *perched user only*  
 Make Parrot play an air horn sound into a voice channel. The user does not have to be in the voice channel. Parrot must not be currently playing a song. Each perched user can only use this 3 times in a given appetite interval.
-
+  - **`setcost <cost in credits>`** *server admins only*  
+Set the cost of feeding Parrot one pellet.
+  - **`setstarvetime <time in seconds>`** *server admins only*  
+Set the length of time between starvation checks.
+  - **`checknow`** *bot owner only*  
+Have Parrot perform a starve check and appetite reset immediately. This can cause Parrot to move on to the next stage of starvation or even die. 
 ---
 
 ### Heist
