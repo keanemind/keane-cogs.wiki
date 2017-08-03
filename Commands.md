@@ -7,17 +7,17 @@
 ### Parrot
 ###### Commands allowing you to interact with the bot as a pet
 #### Starvation
-Every so often, Parrot generates a random appetite number. Parrot's appetite is the maximum number of food pellets he can be fed for the day. At the end of each time interval, Parrot checks how much he has been fed by users. If he has not been fed at least 50% of his appetite, he advances to the next phase of starvation. The length of time between checks can be set by "!parrot setstarvetime". 
+Every day at a certain time, Parrot generates a random appetite number. Parrot's appetite is the maximum number of food pellets he can be fed for the day. At the same time that Parrot generates a new appetite, Parrot also checks how much he has been fed by users. If he was not fed at least 50% of his previous appetite, he advances to the next phase of starvation. The time at which Parrot does the above can be set by "!parrot setstarvetime". 
 
 #### Perching
-Every 20 minutes, Parrot perches on a random user (can be nobody) who has fed him during the current appetite interval. The chance of a user being perched on is the percentage of Parrot's appetite that user fed him. When Parrot is perched on someone, that person has access to `!parrot steal` and [Heist boost](#heist-boost). 
+Every 20 minutes, Parrot perches on a random user (can be nobody) who has fed him the same day. The chance of a user being perched on is the percentage of Parrot's appetite that user fed him. When Parrot is perched on someone, that person has access to `!parrot steal`, `!parrot airhorn`, and [Heist boost](#heist-boost). 
 
 #### Commands
 - **`!feed <# of pellets>`**  
 Spend credits to feed Parrot some pellets
 - **`!parrot <subcommand>`**
   - **`info`**  
-View Parrot's appetite, fullness level, age, stage of starvation, and time until the next starvation check.
+View Parrot's appetite, fullness level, age, stage of starvation, and time until the next starvation check. The date and time at the bottom of the response is the last time Parrot was updated.
   - **`feeders`**  
 View a list of users who have fed Parrot, how many pellets they fed, and their chance of being perched on.
   - **`steal <target>`** *perched user only*  
@@ -26,8 +26,8 @@ Have Parrot steal a random number of credits (capped at 1000) from a target user
 Make Parrot play an air horn sound into a voice channel. The user does not have to be in the voice channel. Parrot must not be currently playing a song. Each perched user can only use this 3 times in a given appetite interval.
   - **`setcost <cost in credits>`** *server admins only*  
 Set the cost of feeding Parrot one pellet.
-  - **`setstarvetime <time in seconds>`** *server admins only*  
-Set the length of time between starvation checks.
+  - **`setstarvetime <hour> <minute>`** *bot owner only*  
+Set the time of day that Parrot checks if he has starved and generates a new appetite. **This command takes UTC (Coordinated Universal Time).**
   - **`checknow`** *bot owner only*  
 Have Parrot perform a starve check and appetite reset immediately. This can cause Parrot to move on to the next stage of starvation or even die. 
 ---
