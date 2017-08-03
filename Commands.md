@@ -27,7 +27,7 @@ Make Parrot play an air horn sound into a voice channel. The user does not have 
   - **`setcost <cost in credits>`** *server admins only*  
 Set the cost of feeding Parrot one pellet.
   - **`setstarvetime <hour> <minute>`** *bot owner only*  
-Set the time of day that Parrot checks if he has starved and generates a new appetite. **This command takes UTC (Coordinated Universal Time).** Parrot runs off of UTC and will not adjust for daylight savings time.
+Set the time of day that Parrot checks if he has starved and generates a new appetite. **This command takes UTC (Coordinated Universal Time).** Parrot runs off of UTC and will not adjust for daylight saving time.
   - **`checknow`** *bot owner only*  
 Have Parrot perform a starve check and appetite reset immediately. This can cause Parrot to move on to the next stage of starvation or even die. 
 ---
