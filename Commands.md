@@ -10,7 +10,7 @@
 Every day at a certain time, Parrot generates a random appetite number. Parrot's appetite is the maximum number of food pellets he can be fed for the day. At the same time that Parrot generates a new appetite, Parrot also checks how much he has been fed by users. If he was not fed at least 50% of his previous appetite, he advances to the next phase of starvation. The time at which Parrot does the above can be set by "!parrot setstarvetime". 
 
 #### Perching
-Every 20 minutes, Parrot perches on a random user (can be nobody) who has fed him the same day. The chance of a user being perched on is the percentage of Parrot's appetite that user fed him. When Parrot is perched on someone, that person has access to `!parrot steal`, `!parrot airhorn`, and [Heist boost](#heist-boost). 
+Every 20 minutes, Parrot perches on a random user (can be nobody) who has fed him the same day. The chance of a user being perched on is the percentage of Parrot's appetite that user fed him. Parrot can perch on the same person multiple times in a row. When Parrot is perched on someone, that person has access to `!parrot steal`, `!parrot airhorn`, and [Heist boost](#heist-boost). 
 
 #### Commands
 - **`!feed <# of pellets>`**  
@@ -21,9 +21,9 @@ View Parrot's appetite, fullness level, age, stage of starvation, and time until
   - **`feeders`**  
 View a list of users who have fed Parrot, how many pellets they fed, and their chance of being perched on.
   - **`steal <target>`** *perched user only*  
-Have Parrot steal a random number of credits (capped at 1000) from a target user. A lower number is more likely than a higher number. Parrot will not steal from someone who has fed him during the current appetite interval. Each perched user can only use this once in a given appetite interval.
+Have Parrot steal a random number of credits (capped at 1000) from a target user. A lower number is more likely than a higher number. Parrot will not steal from someone who has fed him the same day, nor will he steal from the same person twice on the same day. Each perched user can only use this once every unique perch. That means that if you are perched on, you can only use steal once until you are perched on again (possibly at the next 20 minute interval).
   - **`airhorn <channel>`** *perched user only*  
-Make Parrot play an air horn sound into a voice channel. The user does not have to be in the voice channel. Parrot must not be currently playing a song. Each perched user can only use this 3 times in a given appetite interval.
+Make Parrot play an air horn sound into a voice channel. The user does not have to be in the voice channel. Parrot must not be currently playing a song. Each perched user can only use this 3 times a day.
   - **`setcost <cost in credits>`** *server admins only*  
 Set the cost of feeding Parrot one pellet.
   - **`setstarvetime <hour> <minute>`** *bot owner only*  
@@ -44,4 +44,4 @@ This cog was not made by me (Keane). The cog was taken from [https://github.com/
 - The target selection logic was changed to choose the best target. 
 
 #### Heist boost
-The person Parrot is perched on has the option of boosting their Heist run when they use `!heist play`. Boosting Heist will double the number of credits in the vault and will temporarily set the chance of success to 100%. Each perched user can only use heist boost once in a given appetite interval.
+The person Parrot is perched on has the option of boosting their Heist run when they use `!heist play`. Boosting Heist will double the number of credits in the vault and will temporarily set the chance of success to 100%. Each perched user can only use heist boost once a day.
