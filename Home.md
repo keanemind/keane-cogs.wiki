@@ -1,1 +1,1 @@
-Welcome to the Keane-Cogs wiki!
+Welcome to the Keane-Cogs wiki! See information about the commands by clicking on Commands on the right.
