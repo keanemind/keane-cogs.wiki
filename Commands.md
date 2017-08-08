@@ -56,7 +56,10 @@ The person Parrot is perched on has the option of boosting their Heist run when 
 You have ten seconds to answer each question by typing the letter of the answer choice. The faster you submit a correct answer, the more points you earn. Submitting a wrong answer will not change your score. There are 20 questions in a game.
 
 #### Formulas
-The formula for how many points you get for a correct answer is: `round(1000 * (1 - (time_taken / 20)))` where time_taken is the number of seconds it took you to answer the question.
+The formula for how many points you get for a correct answer is:  
+```
+round(1000 * (1 - (time_taken / 20))) where time_taken is the number of seconds it took you to answer the question.
+```
 
 The formula for how many credits you win at the end of the game is:  
 ```
