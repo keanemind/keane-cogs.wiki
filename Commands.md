@@ -1,7 +1,7 @@
 #### List of Cogs:
 [**Parrot**](#parrot) - commands allowing you to interact with the bot as a pet  
-[**Heist**](#heist) - a game where you and a crew go out to steal credits from lucrative vaults
-[**Quiz**](#quiz) - a Kahoot-like trivia game
+[**Heist**](#heist) - a game where you and a crew go out to steal credits from lucrative vaults  
+[**Quiz**](#quiz) - a Kahoot-like trivia game  
 
 ---
 
