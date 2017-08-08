@@ -1,6 +1,7 @@
 #### List of Cogs:
 [**Parrot**](#parrot) - commands allowing you to interact with the bot as a pet  
 [**Heist**](#heist) - a game where you and a crew go out to steal credits from lucrative vaults
+[**Quiz**](#quiz) - a Kahoot-like trivia game
 
 ---
 
@@ -30,6 +31,7 @@ Set the cost of feeding Parrot one pellet.
 Set the time of day that Parrot checks if he has starved and generates a new appetite. **This command takes UTC (Coordinated Universal Time).** Parrot runs off of UTC and will not adjust for daylight saving time.
   - **`checknow`** *bot owner only*  
 Have Parrot perform a starve check and appetite reset immediately. This can cause Parrot to move on to the next stage of starvation or even die. 
+
 ---
 
 ### Heist
@@ -45,3 +47,29 @@ This cog was not made by me (Keane). The cog was taken from [https://github.com/
 
 #### Heist boost
 The person Parrot is perched on has the option of boosting their Heist run when they use `!heist play`. Boosting Heist will double the number of credits in the vault and will temporarily set the chance of success to 100%. Each perched user can only use heist boost once a day.
+
+---
+
+### Quiz
+##### A Kahoot-like trivia game
+#### Game format
+You have ten seconds to answer each question by typing the letter of the answer choice. The faster you submit a correct answer, the more points you earn. Submitting a wrong answer will not change your score. There are 20 questions in a game.
+
+#### Formulas
+The formula for how many points you get for a correct answer is: `round(1000 * (1 - (time_taken / 20)))` where time_taken is the number of seconds it took you to answer the question.
+
+The formula for how many credits you win at the end of the game is:  
+```
+adj = score / 100 where adj is an adjusted score
+
+adj < 157: .0002 * adj^2.9,
+adj >= 157: .6625 * e^(.0411 * adj) + 50
+```
+
+#### Credit for questions
+The questions that Quiz uses are from [Open Trivia Database](https://opentdb.com/). 
+
+#### Commands
+- **`!quiz <subcommand>`**
+  - **`play`**  
+Start or join a quiz game.
