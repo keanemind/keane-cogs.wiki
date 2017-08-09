@@ -11,7 +11,7 @@
 Every day at a certain time, Parrot generates a random appetite number. Parrot's appetite is the maximum number of food pellets he can be fed for the day. At the same time that Parrot generates a new appetite, Parrot also checks how much he has been fed by users. If he was not fed at least 50% of his previous appetite, he advances to the next phase of starvation. The time at which Parrot does the above can be set by "!parrot setstarvetime". 
 
 #### Perching
-Every 20 minutes, Parrot perches on a random user (can be nobody) who has fed him the same day. The chance of a user being perched on is the percentage of Parrot's appetite that user fed him. Parrot can perch on the same person multiple times in a row. When Parrot is perched on someone, that person has access to `!parrot steal`, `!parrot airhorn`, and [Heist boost](#heist-boost). 
+Every 20 minutes, Parrot perches on a random user (can be nobody) who has fed him the same day. The chance of a user being perched on is the percentage of Parrot's appetite that user fed him. Parrot can perch on the same person multiple times in a row. Parrot always gives the person he perches on a number of credits immediately upon perching, based on how many pellets that person has fed him that day. While Parrot is perched on someone, that person has access to `!parrot steal`, `!parrot airhorn`, and [Heist boost](#heist-boost). 
 
 #### Commands
 - **`!feed <# of pellets>`**  
@@ -46,14 +46,14 @@ This cog was not made by me (Keane). The cog was taken from [https://github.com/
 - The target selection logic was changed to choose the best target. 
 
 #### Heist boost
-The person Parrot is perched on has the option of boosting their Heist run when they use `!heist play`. Boosting Heist will double the number of credits in the vault and will temporarily set the chance of success to 100%. Each perched user can only use heist boost once a day.
+The person Parrot is perched on is guaranteed to have a positive outcome whenever they play Heist. They also have the option of boosting their Heist run when they use `!heist play`. Boosting Heist will double the number of credits in the vault and will temporarily set the chance of success to 100% for the entire crew. Each perched user can only use heist boost once a day.
 
 ---
 
 ### Quiz
 ##### A Kahoot-like trivia game
 #### Game format
-You have ten seconds to answer each question by typing the letter of the answer choice. The faster you submit a correct answer, the more points you earn. Submitting a wrong answer will not change your score. There are 20 questions in a game.
+You have ten seconds to answer each question by typing the letter of the answer choice. The faster you submit a correct answer, the more points you earn. Submitting a wrong answer will not change your score, but only your first answer is submitted. There are 20 questions in a game.
 
 #### Formulas
 The formula for how many points you get for a correct answer is:  
