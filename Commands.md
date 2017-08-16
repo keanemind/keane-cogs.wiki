@@ -11,7 +11,10 @@
 Every day at a certain time, Parrot generates a random appetite number. Parrot's appetite is the maximum number of food pellets he can be fed for the day. At the same time that Parrot generates a new appetite, Parrot also checks how much he has been fed by users. If he was not fed at least 50% of his previous appetite, he advances to the next phase of starvation. The time at which Parrot does the above can be set by "!parrot setstarvetime". 
 
 #### Perching
-Every 20 minutes, Parrot perches on a random user (can be nobody) who has fed him the same day. The chance of a user being perched on is the percentage of Parrot's appetite that user fed him. Parrot can perch on the same person multiple times in a row. Parrot always gives the person he perches on a number of credits immediately upon perching, based on how many pellets that person has fed him that day. While Parrot is perched on someone, that person has access to `!parrot steal`, `!parrot airhorn`, and [Heist boost](#heist-boost). 
+Every 20 minutes, Parrot perches on a random user (can be nobody) who has fed him the same day. The chance of a user being perched on is the percentage of Parrot's appetite that user fed him. Parrot can perch on the same person multiple times in a row. While Parrot is perched on someone, that person has access to `!parrot steal`, `!parrot airhorn`, and [Heist boost](#heist-boost). 
+
+#### Collecting
+Parrot collects credits for users who have fed him throughout the day, based on how many pellets they have fed him and how much time is left of the day. The earlier a user feeds Parrot, the more times he will collect credits for them during the day. At the end of the day, he deposits the credits into each user's bank account. Currently, if you feed Parrot 6 hours before starvetime, Parrot will give you as many credits as it cost you to feed him the pellets you fed him that day. If you feed Parrot right at the beginning of the day (in other words, right after starvetime), Parrot will give you 1.5 * the cost of feeding him the pellets you fed him that day.
 
 #### Commands
 - **`!feed <# of pellets>`**  
