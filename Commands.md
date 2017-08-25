@@ -2,6 +2,7 @@
 [**Parrot**](#parrot) - commands allowing you to interact with the bot as a pet  
 [**Heist**](#heist) - a game where you and a crew go out to steal credits from lucrative vaults  
 [**Quiz**](#quiz) - a Kahoot-like trivia game  
+[**Steal**](#steal) - steal credits from other users and spend credits on upgrades
 
 ---
 
@@ -83,3 +84,71 @@ The questions that Quiz uses are from [Open Trivia Database](https://opentdb.com
 - **`!quiz <subcommand>`**
   - **`play`**  
 Start or join a quiz game.
+
+---
+
+### Steal
+##### Steal credits from other users and spend credits on upgrades
+#### Upgrades
+There are currently 3 upgrades available. Each have unique benefits which can be improved by spending credits to increase their level. Certain benefits are unlocked at certain levels. The maximum level for any upgrade is 99. You can only have one upgrade active at a time. An active upgrade gives you the benefits described below. You can level up other upgrades than the one you have active, but their benefits will not work until you switch your active upgrade. 
+- **Elite Raid**
+  - (passive) *Big Bags*:  
+Elite Raid's level is your chance of stealing double the number of credits you would normally steal. This does not double the Bigger Bags bonus.  
+  - (lvl 33) *Bigger Bags*:  
+Steal 10% of your target's wealth on top of what you would normally steal.  
+  - (lvl 66) *Vandalism*:  
+Whenever you steal, 1/3 chance to damage your target's security equipment if they have Advanced Security active. This reduces your target's Advanced Security level by 5.  
+  - (lvl 99) *Capture Hostage*:  
+Whenever you steal, if the steal is successful, you have a 1/10 chance to capture a hostage. This means you steal 110% of their credits. Because their credit balance cannot go below 0, the last 10% is received as a bonus from the bot and is not actually taken from your target.  
+- **Advanced Security**
+  - (passive) *Trap*:  
+Advanced Security's level is your chance of capturing invaders for a reward of 1000 credits whenever an attempt to steal from you fails.  
+  - (lvl 33) *Observant Guards*:  
+Whenever someone fails to steal from you, you are immediately notified of who attempted the steal and what their active upgrade was.  
+  - (lvl 66) *Witnesses*:  
+If someone attempts to steal from you and their active upgrade is Blackmarket Finances, your guards are witnesses in a court of law and the person is found guilty. The court punishes them by reducing their Blackmarket Finances level by 5. This has a chance of happening regardless of whether the steal succeeded or failed.  
+  - (lvl 99) *Remote Location*:  
+Move your assets to a hidden island far, far away. All success chances of stealing from you are reduced in half. Currently, all upgrades have a 33% chance of stealing from an Advanced Security user. Remote Location will reduce that chance to 16.5%.  
+- **Blackmarket Finances**
+  - (passive) *Shady Income*:  
+Blackmarket Finances' level is the number of credits you receive every hour from your underground businesses.  
+  - (lvl 66) *Big Boss*:  
+Whenever an Elite Raid user attacks you, there is a 1/3 chance that you fund the Elite Raid team behind the scenes. Whether the steal succeeds or fails, you have the fools kicked out of your crime organization for being so insolent. This reduces the attacker's Elite Raid level by 5.  
+  - (lvl 99) *Good Deal*:  
+The cost of leveling up all other upgrades is reduced in half. Blackmarket Finances does not have to be your active upgrade for this to be in effect.  
+
+#### Matchups Summary
+Remember, this applies to the active upgrade for each user.  
+```
+Attacker v Defender: chance of successful steal, possibility of reducing level reduction  
+ER v ER: 66%  
+ER v AS: 33%, AS could lose levels  
+ER v BF: 66%, ER could lose levels  
+
+AS v ER, 33%  
+AS v AS, 33%  
+AS v BF, 33%  
+
+F v ER, 50%  
+F v AS, 33%, BF could lose levels  
+F v BF, 50%  
+```
+
+#### Cost of upgrading
+The function for the total credits that must be spent to reach upgrade level x is `5x^1.933`. This means that the cost to upgrade is `5(currentlvl + 1)^1.933 - 5(currentlvl)^1.933`.
+
+#### Do people know when you steal from them?
+- When you steal from someone, the victim receives no notification of what happened unless they have an upgrade active that enables that for them (for example, Advanced Security at least level 33).
+- Every day at a certain time, a Royal Navy report is released revealing how many steal attempts were successful in the past 24 hours and how many different members did those steals.
+
+#### Commands
+- **`!steal`**  
+Enter the cog's main menu, which is in a direct message the bot sends to you. This allows you to keep your upgrades and stealing activity a secret from other members of the server.
+
+#### Options
+- **Steal**  
+Steal a randomly generated number of credits from someone, up to a maximum of 2000. Lower numbers are more likely than higher numbers. The odds of success are detailed above. This has a 20 minute cooldown.
+- **Upgrade**  
+Spend credits to level up your upgrades.
+- **Activate**  
+Change which upgrade is currently active for you.
