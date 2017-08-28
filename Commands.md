@@ -147,8 +147,8 @@ Enter the cog's main menu, which is in a direct message the bot sends to you. Th
 
 #### Options
 - **Steal**  
-Steal a randomly generated number of credits from someone, up to a maximum of 2000. Lower numbers are more likely than higher numbers. The odds of success are detailed above. This has a 20 minute cooldown.
+Steal a randomly generated number of credits from someone, up to a maximum of 2000. Lower numbers are more likely than higher numbers. The odds of success are detailed above. This has a 60 minute cooldown.
 - **Upgrade**  
 Spend credits to level up your upgrades.
 - **Activate**  
-Change which upgrade is currently active for you.
+Change which upgrade is currently active for you. This has a 60 minute cooldown.
